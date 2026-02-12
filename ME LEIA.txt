@@ -1,0 +1,122 @@
+# Todo API
+
+API REST desenvolvida com Spring Boot para gerenciamento de tarefas (To-Do List).  
+O projeto foi construído aplicando boas práticas de desenvolvimento backend, incluindo arquitetura em camadas, uso de DTO, paginação, filtros, ordenação, tratamento global de exceções e documentação com OpenAPI (Swagger).
+
+Tecnologias Utilizadas
+
+- Java 17  
+- Spring Boot 3  
+- Spring Web  
+- Spring Data JPA  
+- Bean Validation  
+- MySQL  
+- OpenAPI / Swagger  
+- Maven  
+
+Funcionalidades
+
+- Criar tarefa  
+- Listar tarefas  
+- Buscar tarefa por ID  
+- Atualizar tarefa  
+- Deletar tarefa  
+- Filtro por status (concluída)  
+- Paginação  
+- Ordenação  
+- Tratamento global de exceções  
+- Documentação automática da API  
+
+Estrutura do Projeto
+
+com.vinilewa.todo
+│
+├── controller
+├── service
+├── repository
+├── model
+├── dto
+├── exception
+└── TodoApplication
+
+Como Executar o Projeto
+
+1. Clonar o repositório
+
+git clone https://github.com/seu-usuario/todo-api.git
+
+
+2. Criar o banco de dados no MySQL
+
+CREATE DATABASE todo_db;
+
+
+3. Configurar o arquivo application.properties
+
+spring.datasource.url=jdbc:mysql://localhost:3306/todo_db
+spring.datasource.username=SEU_USUARIO
+spring.datasource.password=SUA_SENHA
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+
+4. Executar a aplicação
+
+Via terminal:
+
+mvn spring-boot:run
+
+
+Ou executando a classe principal:
+
+TodoApplication
+
+
+A aplicação será iniciada em:
+
+http://localhost:8080
+
+
+Documentação da API
+
+Após iniciar a aplicação, a documentação interativa pode ser acessada em:
+
+http://localhost:8080/swagger-ui/index.html
+
+
+Exemplos de Requisição
+
+Criar tarefa
+
+POST `/tarefas`
+
+{
+"titulo": "Estudar Spring Boot",
+"descricao": "Revisar DTO e paginação",
+"concluida": false
+}
+
+
+Listar tarefas com paginação
+
+GET `/tarefas?page=0&size=5`
+
+Filtrar por concluída
+
+GET `/tarefas?concluida=true`
+
+Ordenar por título
+
+GET `/tarefas?sort=titulo,asc`
+
+Objetivo
+
+Este projeto foi desenvolvido para consolidar conhecimentos em desenvolvimento backend com Spring Boot e demonstrar domínio dos principais conceitos utilizados em aplicações REST profissionais.
+
+Autor
+
+Vinicius Lewandowski
+
+Print da documentação Swagger:
+prints/swagger.png
